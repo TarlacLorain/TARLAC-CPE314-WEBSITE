@@ -1,0 +1,133 @@
+:root{
+  --bg1: #0f1724;
+  --bg2: #0b3a50;
+  --accent: #ffd966;
+  --card-bg: rgba(255,255,255,0.06);
+  --glass: rgba(255,255,255,0.06);
+  --text-muted: rgba(255,255,255,0.75);
+  --max-width: 1200px;
+  --radius: 14px;
+  --gap: 20px;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background: linear-gradient(135deg,var(--bg1) 0%, var(--bg2) 100%);
+  color: #9007eb;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  padding:24px;
+}
+
+/* Header */
+.site-header{
+  width:100%;
+  max-width:var(--max-width);
+  margin:0 0 18px;
+  text-align:center;
+}
+.site-header h1{margin:0;font-size:1.6rem;letter-spacing:0.6px}
+.subtitle{margin:6px 0 12px;color:var(--text-muted)}
+
+/* Controls */
+.controls{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:8px}
+#searchBar{
+  min-width:240px;
+  padding:10px 12px;
+  border-radius:999px;
+  border:none;
+  background:var(--glass);
+  color:inherit;
+  outline: none;
+  box-shadow: 0 2px 10px rgba(7, 44, 209, 0.5) inset;
+}
+#sortSelect{
+  padding:10px 12px;border-radius:10px;border:none;background:var(--glass)
+}
+
+/* Timeline grid */
+.timeline{
+  width:100%;
+  max-width:var(--max-width);
+  display:grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap:var(--gap);
+  align-items:start;
+  padding:10px;
+}
+
+/* Card */
+.milestone{
+  position:relative;
+  min-height:240px;
+  border-radius:var(--radius);
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-end;
+  padding:16px;
+  color:#e99999;
+  background-size:cover;
+  background-position:center;
+  box-shadow: 0 8px 24px rgba(2,6,23,0.6);
+  transition: transform .22s ease, box-shadow .22s ease;
+  border: 1px solid rgba(236, 227, 227, 0.04);
+}
+
+/* overlay to make text readable */
+.milestone::after{
+  content:'';
+  position:absolute; inset:0;
+  background: linear-gradient(180deg, rgba(0,0,0,0.25) 0%, rgba(0,0,0,0.65) 65%);
+  z-index:0;
+}
+.milestone *{position:relative; z-index:1}
+
+.milestone:hover{
+  transform: translateY(-6px);
+  box-shadow: 0 18px 40px rgba(2,6,23,0.7);
+}
+
+/* Header text inside card */
+.milestone .title{
+  display:flex; align-items:center; justify-content:space-between; gap:8px;
+}
+.milestone h2{margin:0;font-size:1.05rem; color:var(--accent)}
+.milestone .year{font-size:0.85rem;color:var(--text-muted);margin-top:6px}
+
+/* Description & impact snippet */
+.milestone .desc{font-size:0.9rem;margin-top:10px;color:rgba(255,255,255,0.92)}
+.milestone .impact-snippet{margin-top:10px;font-size:0.85rem;color:#d6f7d6;border-top:1px solid rgba(161, 2, 2, 0.06);padding-top:8px;display:none}
+
+/* action row */
+.card-actions{display:flex;gap:8px;margin-top:10px}
+.btn{
+  background:rgba(0,0,0,0.35);
+  color:#fff;border:none;padding:8px 10px;border-radius:8px;cursor:pointer;font-size:0.9rem
+}
+.btn:active{transform:translateY(1px)}
+
+/* fallback when image missing */
+.no-image{
+  background: linear-gradient(135deg,#2d2d2d,#1e1e1e);
+  display:flex;align-items:center;justify-content:center;
+}
+
+/* Modal */
+.modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,0.6);z-index:9999}
+.modal[aria-hidden="false"]{display:flex}
+.modal-inner{max-width:760px;background:linear-gradient(180deg,#061022,#082432);padding:20px;border-radius:12px;box-shadow:0 18px 40px rgba(2,6,23,0.8);border:1px solid rgba(255,255,255,0.04);color:#fff}
+.modal-close{position:absolute;right:18px;top:8px;background:transparent;border:none;color:#fff;font-size:20px;cursor:pointer}
+
+/* small screens */
+@media (max-width:520px){
+  .controls{flex-direction:column;align-items:center}
+  #searchBar{width:92%}
+  .modal-inner{margin:16px}
+}

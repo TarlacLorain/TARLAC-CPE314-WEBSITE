@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Milestones in Computer History — Interactive Timeline</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <h1>NILESTONES IN COMPUTER HISTORY</h1>
+    <p class="subtitle">Major innovations and their concrete performance impact.</p>
+    <div class="controls">
+      <input id="searchBar" type="search" placeholder="Search by name or year..." />
+      <select id="sortSelect">
+        <option value="default">Sort: Default</option>
+        <option value="year-asc">Year ↑</option>
+        <option value="year-desc">Year ↓</option>
+        <option value="name-asc">Name A–Z</option>
+      </select>
+    </div>
+  </header>
+
+  <main>
+    <section id="timeline" class="timeline" aria-live="polite"></section>
+  </main>
+
+  <!-- Modal to show full Performance Impact text -->
+  <div id="modal" class="modal" aria-hidden="true">
+    <div class="modal-inner" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button id="modalClose" class="modal-close" aria-label="Close">✕</button>
+      <h2 id="modal-title"></h2>
+      <p id="modal-year" class="muted"></p>
+      <p id="modal-desc"></p>
+      <h3>Performance Impact</h3>
+      <p id="modal-impact"></p>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <small>CPE413-TARLAC, LORAIN L.</small>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
